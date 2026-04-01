@@ -1,13 +1,41 @@
-# Gas prices don t change how much Americans Drive But unemployment does
+# Gas Prices vs Unemployment Driving Analysis
 
-**Published:** 2025-04-19
-**Medium:** [https://medium.com/@kyle-t-jones/gas-prices-don-t-change-how-much-americans-drive-but-unemployment-does-9157d0fd32ad](https://medium.com/@kyle-t-jones/gas-prices-don-t-change-how-much-americans-drive-but-unemployment-does-9157d0fd32ad)
+This project analyzes the relationship between gas prices and unemployment rates.
 
-## About
+## Project Structure
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
+```
+.
+├── README.md           # This file
+├── main.py            # Main entry point
+├── config.yaml        # Configuration file
+├── requirements.txt   # Python dependencies
+├── src/               # Core functions
+│   ├── core.py        # Economic analysis functions
+│   └── plotting.py    # Tufte-style plotting utilities
+├── tests/             # Unit tests
+├── data/              # Data files
+└── images/            # Generated plots and figures
+```
 
-## Files
+## Configuration
 
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
+Edit `config.yaml` to customize:
+- Data source or synthetic generation
+- Column names
+- Correlation threshold
+- Output settings
+
+## Analysis
+
+This analysis examines:
+- Correlation between gas prices and unemployment
+- Linear relationship modeling
+- Economic trend identification
+- Policy implications
+
+## Caveats
+
+- By default, generates synthetic economic data.
+- Correlation does not imply causation.
+- Economic relationships vary by region and time period.
