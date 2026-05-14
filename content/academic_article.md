@@ -14,7 +14,7 @@ Policy debates place strong weight on the link between fuel prices and driving. 
 
 This paper evaluates the effect of gas prices on monthly US travel. The analysis uses federal transportation data and simple econometric models. Fixed effects account for seasonal patterns. Controls for unemployment and GDP isolate economic channels. Structural break tests capture the COVID shock. The goal is to identify the dominant force behind changes in monthly vehicle miles traveled.
 
-**Contribution.** This paper shows that gas prices fail to predict short-run travel once labor market conditions enter the model. This finding challenges the common assumption that fuel price changes drive month-to-month variation in vehicle miles traveled. The results point to a clear pattern. Unemployment predicts travel levels with high precision. Gas prices offer little explanatory value once economic conditions enter the model. Travel falls when people lose jobs. Travel rises when people work. These results align with the logic of commute behavior and with the scale of non-discretionary trips.
+Contribution. This paper shows that gas prices fail to predict short-run travel once labor market conditions enter the model. This finding challenges the common assumption that fuel price changes drive month-to-month variation in vehicle miles traveled. The results point to a clear pattern. Unemployment predicts travel levels with high precision. Gas prices offer little explanatory value once economic conditions enter the model. Travel falls when people lose jobs. Travel rises when people work. These results align with the logic of commute behavior and with the scale of non-discretionary trips.
 
 ## Related Work
 
@@ -44,7 +44,7 @@ The regression discontinuity design uses March 2020 as the treatment date. A dum
 
 All models use log miles traveled as the dependent variable for elasticity interpretation and variance stabilization. The log-log specification means coefficients can be interpreted as elasticities. For example, a coefficient of -0.025 on unemployment means a one percentage point increase in unemployment is associated with a 2.5% decrease in miles traveled.
 
-**Identification limits.** This analysis tests correlations rather than causal relationships. The goal is prediction rather than causal identification of elasticities. The models control for seasonal patterns through month fixed effects and economic conditions through unemployment and GDP. Structural break tests evaluate discontinuities in the relationship. The analysis does not use instrumental variables or natural experiments to establish causality. Results should be interpreted as descriptive patterns that inform forecasting rather than as causal estimates of price or employment effects.
+Identification limits. This analysis tests correlations rather than causal relationships. The goal is prediction rather than causal identification of elasticities. The models control for seasonal patterns through month fixed effects and economic conditions through unemployment and GDP. Structural break tests evaluate discontinuities in the relationship. The analysis does not use instrumental variables or natural experiments to establish causality. Results should be interpreted as descriptive patterns that inform forecasting rather than as causal estimates of price or employment effects.
 
 ## Results
 
@@ -68,9 +68,9 @@ March 2020 represents a natural experiment. Regression discontinuity analysis es
 
 The COVID dummy variable in the extended model shows -21.5% effect (p = 0.086), though statistical power is limited by sample size. The unemployment coefficient remains significant throughout (p < 0.001), even during this period of massive disruption.
 
-**Figure 1** plots vehicle miles traveled over time with a vertical line marking March 2020. The figure shows the sharp decline at the COVID onset and the subsequent recovery pattern. The visual break confirms the statistical tests.
+Figure 1 plots vehicle miles traveled over time with a vertical line marking March 2020. The figure shows the sharp decline at the COVID onset and the subsequent recovery pattern. The visual break confirms the statistical tests.
 
-**Figure 2** plots fitted values against actual values separately for pre-COVID and post-COVID periods. The figure shows that the model fit remains stable across both periods, with similar residual patterns. This supports the finding that the relationship between unemployment and travel persists through the shock.
+Figure 2 plots fitted values against actual values separately for pre-COVID and post-COVID periods. The figure shows that the model fit remains stable across both periods, with similar residual patterns. This supports the finding that the relationship between unemployment and travel persists through the shock.
 
 ### Summary Statistics
 

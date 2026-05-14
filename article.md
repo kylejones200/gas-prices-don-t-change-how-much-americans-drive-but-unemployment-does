@@ -62,7 +62,7 @@ The result? A small but clear drop in travel at the start of the pandemic ---�
 We backed this up with a Chow test, which confirmed a structural break but didn't show long-term divergence. The pandemic disrupted behavior in the short term. But by the end of 2020, travel patterns had mostly returned.
 
 ### Step Four: Spline Modeling
-To smooth the picture further, we fit a **quadratic spline**. This allowed us to model curvature in the data, rather than assuming a straight line. The spline allowed different slopes and acceleration before and after March 2020.
+To smooth the picture further, we fit a quadratic spline. This allowed us to model curvature in the data, rather than assuming a straight line. The spline allowed different slopes and acceleration before and after March 2020.
 
 The result was telling:
 
