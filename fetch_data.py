@@ -11,10 +11,8 @@ driving analysis, including:
 """
 
 import pandas as pd
-import numpy as np
 from pathlib import Path
 from datetime import datetime
-from typing import Optional
 import logging
 
 try:
@@ -75,7 +73,7 @@ def fetch_fred_data(
     series.name = name
     return series
 
-def fetch_bts_data(filepath: Optional[Path] = None) -> pd.DataFrame:
+def fetch_bts_data(filepath: Path | None = None) -> pd.DataFrame:
     """
     Load BTS Monthly Transportation Statistics data.
     
@@ -202,8 +200,8 @@ def combine_data(
 def fetch_all_data(
     start_date: datetime = datetime(2018, 1, 1),
     end_date: datetime = datetime(2025, 8, 31),
-    bts_filepath: Optional[Path] = None,
-    output_path: Optional[Path] = None
+    bts_filepath: Path | None = None,
+    output_path: Path | None = None
 ) -> pd.DataFrame:
     """
     Fetch all data needed for the analysis.
