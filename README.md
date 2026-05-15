@@ -1,5 +1,9 @@
 # Gas Prices vs Unemployment Driving Analysis
 
+Published: yes
+Medium: [https://medium.com/@kyle-t-jones/gas-prices-dont-change-how-much-americans-drive-but-unemployment-does-9157d0fd32ad](https://medium.com/@kyle-t-jones/gas-prices-dont-change-how-much-americans-drive-but-unemployment-does-9157d0fd32ad)
+
+
 This project analyzes the relationship between gas prices and unemployment rates.
 
 ## Project Structure

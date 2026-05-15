@@ -38,7 +38,7 @@ def analyze_correlation(gas: np.ndarray, unemployment: np.ndarray) -> dict:
 def plot_economic_relationship(gas: np.ndarray, unemployment: np.ndarray,
                               title: str, output_path: Path):
     """Plot economic relationship."""
-                              if plot:
+    if plot:
         fig, ax = plt.subplots(figsize=(10, 6))
     
         ax.scatter(gas, unemployment, alpha=0.6, color="#4A90A4", s=30, edgecolors='none')
