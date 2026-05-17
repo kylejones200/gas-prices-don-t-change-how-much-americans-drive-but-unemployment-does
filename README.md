@@ -43,3 +43,11 @@ This analysis examines:
 - By default, generates synthetic economic data.
 - Correlation does not imply causation.
 - Economic relationships vary by region and time period.
+
+## Disclaimer
+
+Educational/demo code only. Not financial, safety, or engineering advice. Use at your own risk. Verify results independently before any production or operational use.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

@@ -45,22 +45,24 @@ def plot_economic_relationship(
     gas: np.ndarray, unemployment: np.ndarray, title: str, output_path: Path
 ):
     """Plot economic relationship."""
-    if plot:
-        fig, ax = plt.subplots(figsize=(10, 6))
+    if not plot:
+        return
 
-        ax.scatter(
-            gas, unemployment, alpha=0.6, color="#4A90A4", s=30, edgecolors="none"
-        )
+    fig, ax = plt.subplots(figsize=(10, 6))
 
-        X = gas.reshape(-1, 1)
-        model = LinearRegression()
-        model.fit(X, unemployment)
-        y_pred = model.predict(X)
-        ax.plot(gas, y_pred, "r-", linewidth=1.2, label="Trend Line")
+    ax.scatter(
+        gas, unemployment, alpha=0.6, color="#4A90A4", s=30, edgecolors="none"
+    )
 
-        ax.set_xlabel("Gas Prices")
-        ax.set_ylabel("Unemployment Rate")
-        ax.legend(loc="best")
+    X = gas.reshape(-1, 1)
+    model = LinearRegression()
+    model.fit(X, unemployment)
+    y_pred = model.predict(X)
+    ax.plot(gas, y_pred, "r-", linewidth=1.2, label="Trend Line")
 
-        plt.savefig(output_path, dpi=100, bbox_inches="tight")
-        plt.close()
+    ax.set_xlabel("Gas Prices")
+    ax.set_ylabel("Unemployment Rate")
+    ax.legend(loc="best")
+
+    plt.savefig(output_path, dpi=100, bbox_inches="tight")
+    plt.close()
