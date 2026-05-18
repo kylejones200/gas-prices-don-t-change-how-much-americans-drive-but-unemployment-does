@@ -18,7 +18,7 @@ logging.basicConfig(
 )
 
 
-def load_config(config_path: Path = None) -> dict:
+def load_config(config_path: Path | None = None) -> dict:
     """Load configuration from YAML file."""
     if config_path is None:
         config_path = Path(__file__).parent / "config.yaml"
@@ -39,7 +39,6 @@ def main():
         "--output-dir", type=Path, default=None, help="Output directory"
     )
     args = parser.parse_args()
-
     config = load_config(args.config)
     output_dir = (
         Path(args.output_dir)
@@ -47,7 +46,6 @@ def main():
         else Path(config["output"]["figures_dir"])
     )
     output_dir.mkdir(exist_ok=True)
-
     if args.data_path and args.data_path.exists():
         df = pd.read_csv(args.data_path)
     elif config["data"]["generate_synthetic"]:
@@ -58,7 +56,6 @@ def main():
             + 0.5 * gas_prices
             + np.random.normal(0, 0.3, config["data"]["n_periods"])
         )
-
         df = pd.DataFrame(
             {
                 config["data"]["gas_column"]: gas_prices,
@@ -72,15 +69,12 @@ def main():
     gas, unemployment = prepare_economic_data(
         df, config["data"]["gas_column"], config["data"]["unemployment_column"]
     )
-
     logging.info("Analyzing correlation...")
     results = analyze_correlation(gas, unemployment)
-
     logging.info("Economic Analysis Results:")
     logging.info(f"Correlation: {results['correlation']:.4f}")
     logging.info(f"R² Score: {results['r2']:.4f}")
     logging.info(f"Slope: {results['slope']:.4f}")
-
     if abs(results["correlation"]) > config["analysis"]["correlation_threshold"]:
         direction = "positive" if results["correlation"] > 0 else "negative"
         logging.info(f"✓ Significant {direction} correlation detected")
@@ -91,7 +85,6 @@ def main():
         "Gas Prices vs Unemployment Rate",
         output_dir / "economic_relationship.png",
     )
-
     logging.info(f"Analysis complete. Figures saved to {output_dir}")
 
 

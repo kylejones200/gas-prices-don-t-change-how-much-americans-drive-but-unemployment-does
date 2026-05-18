@@ -16,11 +16,17 @@ from pathlib import Path
 
 import pandas as pd
 
+try:
+    import pandas_datareader.data as web
+
+    FRED_AVAILABLE = True
+except ImportError:
+    FRED_AVAILABLE = False
+
 
 def clean_numeric(series: pd.Series) -> pd.Series:
     """
     Remove currency symbols, commas, percent signs and convert to numeric.
-
     Args:
         series: Series with potentially formatted numeric values
 
@@ -41,7 +47,6 @@ def combine_data(
 ) -> pd.DataFrame:
     """
     Combine BTS data with FRED data into a single DataFrame.
-
     Args:
         bts_df: DataFrame with BTS data (Date, Miles_Traveled, Gas_Price)
         unemployment: Series with unemployment rate (date index)
@@ -74,7 +79,6 @@ def fetch_all_data(
 ) -> pd.DataFrame:
     """
     Fetch all data needed for the analysis.
-
     Args:
         start_date: Start date for data
         end_date: End date for data
@@ -113,10 +117,8 @@ def fetch_all_data(
 def fetch_bts_data(filepath: Path | None = None) -> pd.DataFrame:
     """
     Load BTS Monthly Transportation Statistics data.
-
     This function expects a CSV file downloaded from:
     https://www.bts.gov/content/monthly-transportation-statistics
-
     Args:
         filepath: Path to BTS CSV file. If None, looks in data/ and content/ directories.
 
@@ -180,7 +182,6 @@ def fetch_fred_data(
 ) -> pd.Series:
     """
     Fetch data from FRED (Federal Reserve Economic Data).
-
     Args:
         series_id: FRED series identifier
         start_date: Start date for data
@@ -205,45 +206,33 @@ def fetch_fred_data(
 
 def main() -> None:
     "Main execution function."
-
     parser = argparse.ArgumentParser(description="Fetch data for gas prices analysis")
-
     parser.add_argument(
         "--bts-file", type=Path, default=None, help="Path to BTS CSV file"
     )
-
     parser.add_argument(
         "--output",
         type=Path,
         default="data/combined_data.csv",
         help="Output path for combined data",
     )
-
     parser.add_argument(
         "--start-date", type=str, default="2018-01-01", help="Start date (YYYY-MM-DD)"
     )
-
     parser.add_argument(
         "--end-date", type=str, default="2025-08-31", help="End date (YYYY-MM-DD)"
     )
-
     args = parser.parse_args()
-
     start_date = datetime.strptime(args.start_date, "%Y-%m-%d")
-
     end_date = datetime.strptime(args.end_date, "%Y-%m-%d")
-
     df = fetch_all_data(
         start_date=start_date,
         end_date=end_date,
         bts_filepath=args.bts_file,
         output_path=args.output,
     )
-
     logging.info("\nData Summary:")
-
     logging.info(df.describe())
-
     logging.info(f"\nData saved to: {args.output}")
 
 
