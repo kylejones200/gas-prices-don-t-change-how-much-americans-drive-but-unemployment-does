@@ -6,6 +6,14 @@ Medium: [https://medium.com/@kyle-t-jones/gas-prices-dont-change-how-much-americ
 
 This project analyzes the relationship between gas prices and unemployment rates.
 
+## Business context
+
+It sounds reasonable. If something costs more, people should consume less of it. That's basic economics. But reality often ignores our models. We wanted to test this assumption using data --- specifically, whether gas prices actually reduce how much Americans drive.
+
+To answer that, we pulled the Monthly Transportation Statistics dataset from the U.S. Bureau of Transportation Statistics. It covers decades of transportation behavior: how many miles Americans drive, how much gas costs, and broader economic conditions like unemployment. With this, we could build a time series model that doesn't rely on theory or assumption --- just what the data says.
+
+We started with a direct question: *Does the price of gas affect how much people drive?*
+
 ## Project Structure
 
 ```
