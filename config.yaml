@@ -1,8 +1,10 @@
 data:
-  source: null
+  source: "data/Monthly_Transportation_Statistics_20250419.csv"
   gas_column: "gas_price"
   unemployment_column: "unemployment"
-  generate_synthetic: true
+  generate_synthetic: false
+  start_date: "2018-01-01"
+  end_date: "2025-12-31"
   n_periods: 100
   seed: 42
 

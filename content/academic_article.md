@@ -1,5 +1,3 @@
-
-
 # Drivers of US Travel Demand from 2018 to 2025
 
 Evidence from Monthly Federal Transportation Data
@@ -117,4 +115,3 @@ Confounders remain. The 2021–2023 inflation surge, supply chain disruptions, a
 ## Conclusion
 
 Evidence from federal transportation data from 2018 to 2025 shows a stable relationship between unemployment and travel. Gas prices offer limited short-run predictive value once economic conditions enter the model. These results support the use of labor market variables in travel demand models. They also suggest that policymakers should address the structural forces that drive trip necessity.
-
